@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulse Dance Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #160D12;
+    --plum: #3A1F2B;
+    --plum-light: #4F2A3B;
+    --cream: #F3EAE0;
+    --gold: #E8B75D;
+    --magenta: #D6336C;
+    --line: rgba(243,234,224,0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 0.95;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(22,13,18,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 32px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .logo {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+  }
+
+  .logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .nav-links a {
+    position: relative;
+    padding: 4px 0;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--magenta);
+    color: var(--cream);
+    padding: 10px 22px;
+    border-radius: 2px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .nav-cta:hover { background: #c22562; }
+
+  .nav-toggle { display: none; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    padding: 90px 32px 120px;
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease-out 0.1s forwards;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.2rem, 9vw, 7.5rem);
+    color: var(--cream);
+    opacity: 0;
+    animation: fadeUp 0.8s ease-out 0.25s forwards;
+  }
+
+  .hero h1 .rot {
+    display: inline-block;
+    color: var(--magenta);
+    transform: rotate(-3deg);
+    margin-left: 0.15em;
+  }
+
+  .hero-sub {
+    max-width: 480px;
+    margin-top: 28px;
+    font-size: 1.15rem;
+    color: rgba(243,234,224,0.8);
+    opacity: 0;
+    animation: fadeUp 0.8s ease-out 0.4s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 18px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease-out 0.55s forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--ink);
+    padding: 16px 30px;
+    font-weight: 700;
+    border-radius: 2px;
+    font-size: 1rem;
+  }
+
+  .btn-primary:hover { background: #f0c470; }
+
+  .btn-ghost {
+    border: 1px solid var(--line);
+    padding: 16px 30px;
+    border-radius: 2px;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .btn-ghost:hover { border-color: var(--cream); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-diagonal {
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 60%;
+    height: 140%;
+    background: linear-gradient(135deg, var(--plum) 0%, var(--plum-light) 100%);
+    transform: rotate(-8deg);
+    z-index: -1;
+    opacity: 0.6;
+  }
+
+  /* ---------- Marquee strip ---------- */
+  .marquee {
+    background: var(--magenta);
+    color: var(--ink);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-family: 'Anton', sans-serif;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+  }
+
+  .marquee-track {
+    display: inline-block;
+    animation: scroll 22s linear infinite;
+  }
+
+  .marquee-track span {
+    margin: 0 28px;
+  }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+    .hero-eyebrow, .hero h1, .hero-sub, .hero-actions { animation: none; opacity: 1; }
+  }
+
+  /* ---------- Section basics ---------- */
+  section { padding: 100px 0; }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 56px;
+    flex-wrap: wrap;
+  }
+
+  .section-head h2 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+  }
+
+  .section-head p {
+    max-width: 360px;
+    color: rgba(243,234,224,0.7);
+    font-size: 1rem;
+  }
+
+  /* ---------- Class schedule board ---------- */
+  .schedule {
+    background: var(--plum);
+  }
+
+  .board {
+    border-top: 1px solid var(--line);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
+    gap: 20px;
+    align-items: center;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .row.head {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    font-weight: 600;
+    padding-bottom: 14px;
+  }
+
+  .row .class-name {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+  }
+
+  .row .tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    width: fit-content;
+  }
+
+  .tag.beg { background: rgba(232,183,93,0.18); color: var(--gold); }
+  .tag.int { background: rgba(214,51,108,0.18); color: var(--magenta); }
+  .tag.all { background: rgba(243,234,224,0.14); color: var(--cream); }
+
+  .row .book {
+    justify-self: end;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--cream);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 2px;
+  }
+
+  .row .book:hover { color: var(--gold); }
+
+  @media (max-width: 760px) {
+    .row { grid-template-columns: 1fr 1fr; row-gap: 8px; }
+    .row.head { display: none; }
+    .row .book { grid-column: span 2; justify-self: start; margin-top: 6px; }
+  }
+
+  /* ---------- Instructors ---------- */
+  .instructors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .instructor img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    border-radius: 3px;
+    filter: grayscale(30%) contrast(1.05);
+  }
+
+  .instructor h3 {
+    font-size: 1.3rem;
+    margin-top: 18px;
+  }
+
+  .instructor .role {
+    color: var(--gold);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .instructor p.bio {
+    color: rgba(243,234,224,0.7);
+    font-size: 0.95rem;
+    margin-top: 10px;
+  }
+
+  @media (max-width: 760px) {
+    .instructors-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Trial CTA band ---------- */
+  .cta-band {
+    background: var(--gold);
+    color: var(--ink);
+    padding: 80px 0;
+    text-align: center;
+  }
+
+  .cta-band h2 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+  }
+
+  .cta-band p {
+    max-width: 460px;
+    margin: 18px auto 32px;
+    font-size: 1.05rem;
+    color: rgba(22,13,18,0.75);
+  }
+
+  .cta-band .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    display: inline-block;
+  }
+
+  .cta-band .btn-primary:hover { background: #2a1a20; }
+
+  /* ---------- Testimonial ---------- */
+  .testimonial {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .testimonial blockquote {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    text-transform: none;
+    line-height: 1.25;
+  }
+
+  .testimonial cite {
+    display: block;
+    margin-top: 24px;
+    font-style: normal;
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 56px 0 32px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  .footer-grid h4 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+
+  .footer-grid ul { list-style: none; }
+  .footer-grid li { margin-bottom: 8px; color: rgba(243,234,224,0.75); font-size: 0.95rem; }
+  .footer-grid li a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+    color: rgba(243,234,224,0.5);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 760px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo">Pulse<span>.</span></div>
+    <div class="nav-links">
+      <a href="#classes">Classes</a>
+      <a href="#instructors">Instructors</a>
+      <a href="#reviews">Reviews</a>
+    </div>
+    <a href="#classes" class="nav-cta">Book a trial class</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-diagonal"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Downtown studio · All levels welcome</p>
+    <h1>Move like<br>you mean <span class="rot">it.</span></h1>
+    <p class="hero-sub">Salsa, hip-hop, heels and contemporary — taught by working dancers, in a studio built for people who've never taken a class and people who've never stopped.</p>
+    <div class="hero-actions">
+      <a href="#classes" class="btn-primary">See this week's schedule</a>
+      <a href="#instructors" class="btn-ghost">Meet the instructors</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>SALSA</span><span>·</span><span>HIP-HOP</span><span>·</span><span>HEELS</span><span>·</span><span>CONTEMPORARY</span><span>·</span><span>AFROBEATS</span><span>·</span>
+    <span>SALSA</span><span>·</span><span>HIP-HOP</span><span>·</span><span>HEELS</span><span>·</span><span>CONTEMPORARY</span><span>·</span><span>AFROBEATS</span><span>·</span>
+  </div>
+</div>
+
+<section class="schedule" id="classes">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>This week's<br>classes</h2>
+      <p>Drop in on any class with a day pass, or grab a monthly unlimited pass once you know what you love.</p>
+    </div>
+
+    <div class="board">
+      <div class="row head">
+        <div>Class</div>
+        <div>Day</div>
+        <div>Time</div>
+        <div>Level</div>
+        <div></div>
+      </div>
+      <div class="row">
+        <div class="class-name">Salsa Foundations</div>
+        <div>Mon &amp; Wed</div>
+        <div>6:30 PM</div>
+        <div><span class="tag beg">Beginner</span></div>
+        <a href="#" class="book">Book →</a>
+      </div>
+      <div class="row">
+        <div class="class-name">Hip-Hop Grooves</div>
+        <div>Tue &amp; Thu</div>
+        <div>7:00 PM</div>
+        <div><span class="tag all">All levels</span></div>
+        <a href="#" class="book">Book →</a>
+      </div>
+      <div class="row">
+        <div class="class-name">Heels &amp; Attitude</div>
+        <div>Wednesday</div>
+        <div>8:15 PM</div>
+        <div><span class="tag int">Intermediate</span></div>
+        <a href="#" class="book">Book →</a>
+      </div>
+      <div class="row">
+        <div class="class-name">Contemporary Flow</div>
+        <div>Thursday</div>
+        <div>6:00 PM</div>
+        <div><span class="tag all">All levels</span></div>
+        <a href="#" class="book">Book →</a>
+      </div>
+      <div class="row">
+        <div class="class-name">Afrobeats Party</div>
+        <div>Saturday</div>
+        <div>11:00 AM</div>
+        <div><span class="tag beg">Beginner</span></div>
+        <a href="#" class="book">Book →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="instructors">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Learn from<br>the floor up</h2>
+      <p>Every instructor here still performs and competes — you're learning from people actively in the scene, not off a certificate.</p>
+    </div>
+
+    <div class="instructors-grid">
+      <div class="instructor">
+        <img src="https://images.unsplash.com/photo-1594736797933-d0d62f7a6c9a?q=80&w=600&auto=format&fit=crop" alt="Instructor Marisol Rivas mid-turn during a salsa class">
+        <h3>Marisol Rivas</h3>
+        <div class="role">Salsa &amp; Afrobeats</div>
+        <p class="bio">12 years teaching, former company dancer with Ballet Folklórico de México. Known for patient breakdowns of tricky footwork.</p>
+      </div>
+      <div class="instructor">
+        <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?q=80&w=600&auto=format&fit=crop" alt="Instructor Devon Cole leading a hip-hop class">
+        <h3>Devon Cole</h3>
+        <div class="role">Hip-Hop</div>
+        <p class="bio">Battled on the national circuit for a decade. Classes are high-energy, musicality-first, and always end in a cypher.</p>
+      </div>
+      <div class="instructor">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=600&auto=format&fit=crop" alt="Instructor Priya Nandan demonstrating a heels choreography">
+        <h3>Priya Nandan</h3>
+        <div class="role">Heels &amp; Contemporary</div>
+        <p class="bio">Trained in contemporary before falling into heels choreography. Big on control, expression, and owning the room.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Your first class<br>is on us.</h2>
+    <p>No experience, no partner, no special shoes needed. Just show up ten minutes early and we'll take it from there.</p>
+    <a href="#" class="btn-primary">Claim your free trial class</a>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="testimonial">
+      <blockquote>"I signed up for one salsa class to get out of my comfort zone. Eight months later I'm dancing three nights a week and I've made half my closest friends here."</blockquote>
+      — Naledi K., student since 2025
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Pulse Dance Studio</h4>
+        <p style="color: rgba(243,234,224,0.7); font-size: 0.95rem; max-width: 280px;">14 Marlowe Street, Studio 2B. A community-first space for anyone who wants to move.</p>
+      </div>
+      <div>
+        <h4>Studio</h4>
+        <ul>
+          <li><a href="#classes">Class schedule</a></li>
+          <li><a href="#instructors">Instructors</a></li>
+          <li><a href="#">Pricing &amp; passes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li>Mon–Fri, 9am–10pm</li>
+          <li>Sat–Sun, 9am–6pm</li>
+          <li><a href="#">hello@pulsedance.studio</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Pulse Dance Studio</span>
+      <span>Built with two left feet and a lot of practice</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
